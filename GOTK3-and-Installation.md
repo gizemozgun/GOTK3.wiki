@@ -103,17 +103,17 @@ In either case, you must have a recent version (1.1 or later) of go installed an
 
 When building to use X11, you must have the X11 version of gtk installed.  The simplest way is to use a package manager such as [[http://www.macports.org/][MacPorts]].  Using MacPorts, one can install gtk3 with the command:
 
-#+BEGIN_EXAMPLE
 
- sudo port install gtk3
 
-#+END_EXAMPLE
+` $sudo port install gtk3`
+
+
 
 
 That should install all the required dependencies.  You can then simply install gotk3 in the usual go way:
 
 
- go get github.com/gotk3/gotk3/gtk
+` $ go get github.com/gotk3/gotk3/gtk`
 
 
 ###  **OSX Native**
@@ -121,7 +121,7 @@ That should install all the required dependencies.  You can then simply install 
 Building native Mac apps requires a few more steps.  The Gnome project provides a tool, jhbuild, which simplifies this somewhat although there are still a few steps needed.  It is very important that you do not have macports, fink, homebrew, or any other package manager (or its pacakges) in your path while building gtk+ for the mac.  Once you have built and installed it, you can have them in your path again without a problem while building things and using gotk3.  In the case of MacPorts, I commented out the line:
 
 
-export PATH=/opt/local/bin:/opt/local/sbin:$PATH
+`$ export PATH=/opt/local/bin:/opt/local/sbin:$PATH`
 
 
 from my .profile an then logged out and back in before building.  Once finished building gtk, I put the line back in to allow me to work normally.
@@ -143,31 +143,31 @@ alias jhbuild="PATH=$HOME/gtk/bin:$PATH ~/.local/bin/jhbuild"
 
 Install gtk+3 and all the required dependencies:
 
-jhbuild bootstrap
+`jhbuild bootstrap`
 
-jhbuild build meta-gtk-osx-bootstrap
+`jhbuild build meta-gtk-osx-bootstrap`
 
-jhbuild build meta-gtk-osx-core
+`jhbuild build meta-gtk-osx-core`
 
-jhbuild build meta-gtk-osx-gtk3
+`jhbuild build meta-gtk-osx-gtk3`
 
 
 jhbuild can temporarily setup the environment for your shell to make sure all the paths are correct.  You will only need this when you initially build the gotk3 library.
 
-jhbuild shell
+`jhbuild shell`
 
-go get github.com/gotk3/gotk3/gtk
+`go get github.com/gotk3/gotk3/gtk`
 
-exit
+`exit`
 
 
 You can now go back to your normal environment.  It might be a good idea to build some of the samples provided to make sure everything works and to get some idea of what you can do:
 
-cd $GOPATH/src/github.com/gotk3/gotk3-examples/gtk-examples/simple
+`cd $GOPATH/src/github.com/gotk3/gotk3-examples/gtk-examples/simple`
 
-go build
+`go build`
 
-./simple
+`./simple`
 
 
 Now, you are ready!
