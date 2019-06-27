@@ -19,23 +19,33 @@ _` $ go get github.com/gotk3/gotk3/gtk`_
 **NOTE:** The build process uses the tagging scheme gtk_MAJOR_MINOR to specify a build targeting any particular GTK version (for example, gtk_3_10). Building with no tags defaults to targeting the latest supported GTK release (3.22).
 
 To install gotk3 targeting your version of GTK:
+
 _`$ go get -tags gtk_X_XX github.com/gotk3/gotk3/gtk`_
 
+
 To rebuild the package for another GTK version:
+
 _`$ go install -tags gtk_X_XX github.com/gotk3/gotk3/gtk`_
 
 **## Installation instructions**
+
 ###  **Installing on Linux**
 
 #### **Ubuntu / Debian**
 Ubuntu 14.04 uses the GTK 3.10 release. Also, some required packages may be missing. You may need to install the first or all of these packages in Ubuntu before gotk3:
+
 `$ sudo apt-get install libgtk-3-dev libcairo2-dev libglib2.0-dev`
+
 #### **Fedora**
+
 `$ sudo dnf install gtk3-devel cairo-devel glib-devel`
+
 #### **Solus**
 `$ sudo eopkg it libgtk-3-devel libcairo-devel`
-#### ***Clear Linux**
+#### **Clear Linux**
+
 `$ sudo swupd bundle-add devpkg-gtk3`
+
 ### **Installing on Windows**
 Getting gotk3 to work on Windows is little bit more difficult than it is on Linux systems.
 
@@ -88,7 +98,8 @@ If the above finished without outputting any errors, the install was successful.
 The are two ways to install gotk3 on OSX. Users who prefer a more UNIX like system can install the first way and produce X11 apps. Users who prefer Mac native apps can install using the second method and build Mac native (quartz) apps.
 In either case, you must have a recent version (1.1 or later) of go installed and setup properly.
 
-*** X11
+
+### **X11**
 
 When building to use X11, you must have the X11 version of gtk installed.  The simplest way is to use a package manager such as [[http://www.macports.org/][MacPorts]].  Using MacPorts, one can install gtk3 with the command:
 
@@ -102,7 +113,7 @@ That should install all the required dependencies.  You can then simply install 
  go get github.com/gotk3/gotk3/gtk
 
 
-*** OSX Native
+###  **OSX Native**
 
 Building native Mac apps requires a few more steps.  The Gnome project provides a tool, jhbuild, which simplifies this somewhat although there are still a few steps needed.  It is very important that you do not have macports, fink, homebrew, or any other package manager (or its pacakges) in your path while building gtk+ for the mac.  Once you have built and installed it, you can have them in your path again without a problem while building things and using gotk3.  In the case of MacPorts, I commented out the line:
 
