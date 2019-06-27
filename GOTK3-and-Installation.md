@@ -13,7 +13,9 @@ Gotk3 currently requires GTK 3.6-3.22, GLib 2.36-2.40, and Cairo 1.10 or 1.12. A
 The gtk package requires the cairo, glib, and gdk packages as dependencies, so only one go get is necessary for complete installation.
 
 To install gotk3 targeting the latest GTK version:
+
 _` $ go get github.com/gotk3/gotk3/gtk`_
+
 **NOTE:** The build process uses the tagging scheme gtk_MAJOR_MINOR to specify a build targeting any particular GTK version (for example, gtk_3_10). Building with no tags defaults to targeting the latest supported GTK release (3.22).
 
 To install gotk3 targeting your version of GTK:
