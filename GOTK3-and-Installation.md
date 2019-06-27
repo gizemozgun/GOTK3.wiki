@@ -160,11 +160,13 @@ exit
 
 You can now go back to your normal environment.  It might be a good idea to build some of the samples provided to make sure everything works and to get some idea of what you can do:
 
+#+BEGIN_EXAMPLE
 cd $GOPATH/src/github.com/gotk3/gotk3-examples/gtk-examples/simple
 
 go build
-./simple
 
+./simple
+#+END_EXAMPLE
 
 Now, you are ready!
 
